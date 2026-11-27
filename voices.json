@@ -1,0 +1,30 @@
+{
+  "正經哥": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "description": "沉穩有力、適合念正經八百的科普／武俠／深度解說"
+  },
+  "谷歌小姐": {
+    "engine": "edge-tts",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "description": "台灣女聲、語速輕快，適合搞笑吐槽／短影音節奏"
+  },
+  "浮誇快嘴哥": {
+    "engine": "mlx-qwen3-design",
+    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "language": "Chinese",
+    "instruct": "45歲熱血誇張的華語男聲，嗓門洪亮、語速飛快、語調起伏戲劇張力極強，講到重點會突然拉高音調加重語氣，充滿台灣綜藝式講古與爆笑吐槽的能量",
+    "description": "原創虛擬聲線：高能量快嘴、大起伏綜藝感，適合誇張吐槽與熱血講解"
+  },
+  "犀利戰術哥": {
+    "engine": "mlx-qwen3-design",
+    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "language": "Chinese",
+    "instruct": "35歲專業犀利的華語男聲，中低音帶點磁性，語速偏快但咬字極度乾淨俐落，關鍵詞重音分明、語調起伏充滿激昂的戰術分析說服力",
+    "description": "原創虛擬聲線：明快犀利、有抑揚頓挫的專業戰術分析師"
+  }
+}

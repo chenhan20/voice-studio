@@ -1,0 +1,10 @@
+[project]
+name = "voice-studio"
+version = "0.1.0"
+description = "Local & free Chinese short-video voiceover studio (edge-tts + MLX Qwen3-TTS)"
+requires-python = ">=3.12"
+dependencies = [
+    "edge-tts>=7.3.1",
+    "mlx-audio>=0.6.8",
+    "soundfile>=0.14.0",
+]
