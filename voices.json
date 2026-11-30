@@ -164,5 +164,21 @@
     "youtube_url": "https://youtube.com/shorts/2JDVlZvlnNA",
     "sample_text": "欸，等一下齁！這支影片今天晚上八點要上線，長度三分鐘半。不是吧兄弟，你該不會還沒配音吧？",
     "description": "面壁智能 VoxCPM2 本機離線聲線，氣口停頓高度擬真，適合日常 Vlog、開箱與對話劇本"
+  },
+  "台味幹話哥": {
+    "engine": "mlx-breeze",
+    "model": "mlx-community/Breeze-TTS-2-mlx-4bit",
+    "instruct": "30歲道地台灣男聲，咬字清晰自然、嗓門開朗帶點台味綜藝吐槽感，語速明快有節奏、語調生動像朋友在講幹話",
+    "ref_audio": "samples/台味幹話哥.wav",
+    "ref_text": "欸不是啦兄弟，你剛剛那波操作我看完真的直接笑出來！你跟我說這叫戰術？這根本就是買一送一免費送頭好不好，太誇張了啦！",
+    "temperature": 0.72,
+    "cfg_scale": 2.0,
+    "region": "台灣華語（聯發科 Breeze-TTS-2）",
+    "tag": "台味幹話",
+    "accent": "#FF8C42",
+    "author": "voice-studio",
+    "sample_file": "samples/台味幹話哥.wav",
+    "sample_text": "欸不是啦兄弟，你剛剛那波操作我看完真的直接笑出來！你跟我說這叫戰術？這根本就是買一送一免費送頭好不好，太誇張了啦！",
+    "description": "聯發科 Breeze-TTS-2 純正台灣男聲，開朗帶綜藝幹話感，適合遊戲／球賽吐槽與兄弟互嘴短影音"
   }
 }

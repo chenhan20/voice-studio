@@ -23,6 +23,7 @@ cd /Users/stevechuangmbp2024/Desktop/github/voice-studio
 - `熱血球評`：`mlx-qwen3-design` — 本機原創高亢激動現場球評，輸出 `.wav`
 - `微風學姊`：`mlx-breeze` (`Breeze-TTS-2`) — 聯發科開源純正台灣華語女聲，輸出 `.wav`
 - `自然小姐`：`mlx-voxcpm2` (`VoxCPM2`) — 面壁智能高擬真自然口語女聲，輸出 `.wav`
+- `台味幹話哥`：`mlx-breeze` (`Breeze-TTS-2`) — 聯發科開源純正台灣男聲、綜藝幹話吐槽感，輸出 `.wav`
 
 產出檔案預設存在 `/Users/stevechuangmbp2024/Desktop/github/voice-studio/output/`。
 

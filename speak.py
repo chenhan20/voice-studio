@@ -36,6 +36,21 @@ async def run_edge_tts(cfg: dict, text: str, stem: str) -> None:
     print(f"[edge-tts] 字幕：{srt_path}")
 
 
+def apply_speed_preserve_pitch(wav_path: Path, speed: float) -> None:
+    import subprocess
+    import imageio_ffmpeg
+
+    if abs(speed - 1.0) < 1e-3:
+        return
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    tmp_path = wav_path.with_suffix(".speed_tmp.wav")
+    subprocess.run(
+        [ffmpeg, "-y", "-v", "error", "-i", str(wav_path), "-filter:a", f"atempo={speed}", str(tmp_path)],
+        check=True,
+    )
+    tmp_path.replace(wav_path)
+
+
 def run_mlx_model(cfg: dict, text: str, stem: str) -> None:
     import numpy as np
     import soundfile as sf
@@ -69,17 +84,33 @@ def run_mlx_model(cfg: dict, text: str, stem: str) -> None:
     elif engine == "mlx-breeze":
         model_id = cfg.get("model", "mlx-community/Breeze-TTS-2-mlx-4bit")
         model = load_model(model_id)
-        kwargs = {"text": text}
+        kwargs: dict = {"text": text}
         if cfg.get("instruct"):
             kwargs["instruct"] = cfg["instruct"]
         if cfg.get("voice"):
             kwargs["voice"] = cfg["voice"]
+        if cfg.get("ref_audio") and cfg.get("ref_text"):
+            ref_p = BASE_DIR / cfg["ref_audio"]
+            if ref_p.is_file():
+                kwargs["ref_audio"] = str(ref_p)
+                kwargs["ref_text"] = cfg["ref_text"]
+        if cfg.get("cfg_scale") is not None:
+            kwargs["cfg_scale"] = float(cfg["cfg_scale"])
+        if cfg.get("temperature") is not None:
+            kwargs["temperature"] = float(cfg["temperature"])
+        if cfg.get("seed") is not None:
+            kwargs["seed"] = int(cfg["seed"])
         results = list(model.generate(**kwargs))
     elif engine == "mlx-voxcpm2":
         model_id = cfg.get("model", "mlx-community/VoxCPM2-4bit")
         model = load_model(model_id)
         kwargs = {"text": text}
-        if cfg.get("instruct"):
+        if cfg.get("ref_audio") and cfg.get("ref_text"):
+            ref_p = BASE_DIR / cfg["ref_audio"]
+            if ref_p.is_file():
+                kwargs["prompt_audio"] = str(ref_p)
+                kwargs["prompt_text"] = cfg["ref_text"]
+        elif cfg.get("instruct"):
             kwargs["instruct"] = cfg["instruct"]
         results = list(model.generate(**kwargs))
     else:
@@ -89,6 +120,8 @@ def run_mlx_model(cfg: dict, text: str, stem: str) -> None:
     audio = np.concatenate(chunks) if len(chunks) > 1 else chunks[0]
     sr = getattr(results[0], "sample_rate", getattr(model, "sample_rate", 24000))
     sf.write(wav_path, audio, sr)
+    if cfg.get("speed"):
+        apply_speed_preserve_pitch(wav_path, float(cfg["speed"]))
     print(f"[{engine}] 音檔：{wav_path}")
 
 
