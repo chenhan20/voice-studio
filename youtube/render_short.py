@@ -205,11 +205,32 @@ def create_vinyl_sprite(size: int, accent: tuple[int, int, int]) -> Image.Image:
     return img
 
 
+def parse_srt(srt_path: Path) -> list[tuple[float, float, str]]:
+    """Parse standard .srt into [(start_sec, end_sec, text), ...]."""
+    import re
+
+    def to_sec(ts: str) -> float:
+        h, m, rest = ts.split(":")
+        s, ms = rest.replace(".", ",").split(",")
+        return int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000.0
+
+    content = srt_path.read_text(encoding="utf-8").strip()
+    entries: list[tuple[float, float, str]] = []
+    for block in re.split(r"\r?\n\r?\n", content):
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if len(lines) < 3 or "-->" not in lines[1]:
+            continue
+        t0, t1 = [p.strip() for p in lines[1].split("-->")]
+        entries.append((to_sec(t0), to_sec(t1), " ".join(lines[2:])))
+    return entries
+
+
 def build_static_canvas(
     index: int,
     name: str,
     cfg: dict,
     accent: tuple[int, int, int],
+    draw_static_quote: bool = True,
 ) -> Image.Image:
     """Build static studio background, typography, and layout."""
     # Base charcoal with soft radial accent glow behind the vinyl
@@ -278,13 +299,14 @@ def build_static_canvas(
     meta_w = draw.textlength(meta_str, font=f_meta)
     draw.text(((WIDTH - meta_w) / 2, title_y + 98), meta_str, font=f_meta, fill=accent)
 
-    # Quote / audition transcript (centered wrapped lines)
-    quote = cfg.get("sample_text") or cfg.get("description", "")
-    lines = wrap_cjk_text(draw, f"「{quote}」", f_quote, max_width=860)[:4]
-    quote_y = 1435
-    for idx_line, line in enumerate(lines):
-        lw = draw.textlength(line, font=f_quote)
-        draw.text(((WIDTH - lw) / 2, quote_y + idx_line * 54), line, font=f_quote, fill=TEXT_MUTED)
+    # Quote / audition transcript (centered wrapped lines) — skipped when live SRT captions are active
+    if draw_static_quote:
+        quote = cfg.get("sample_text") or cfg.get("description", "")
+        lines = wrap_cjk_text(draw, f"「{quote}」", f_quote, max_width=860)[:4]
+        quote_y = 1435
+        for idx_line, line in enumerate(lines):
+            lw = draw.textlength(line, font=f_quote)
+            draw.text(((WIDTH - lw) / 2, quote_y + idx_line * 54), line, font=f_quote, fill=TEXT_MUTED)
 
     # Footer
     footer_y = 1775
@@ -356,10 +378,18 @@ def write_metadata(index: int, name: str, cfg: dict, video_path: Path, duration:
     return meta
 
 
-def render_character(index: int, name: str, cfg: dict, audio_override: Path | None = None) -> dict:
+def render_character(
+    index: int,
+    name: str,
+    cfg: dict,
+    audio_override: Path | None = None,
+    srt_override: Path | None = None,
+) -> dict:
     audio_path = audio_override or find_sample_audio(name)
     if audio_path is None or not audio_path.is_file():
         raise FileNotFoundError(f"找不到角色「{name}」的試聽音檔（請先放在 samples/{name}.wav 或 .mp3）")
+
+    captions = parse_srt(srt_override) if (srt_override and srt_override.is_file()) else []
 
     OUT_VIDEO_DIR.mkdir(parents=True, exist_ok=True)
     out_mp4 = OUT_VIDEO_DIR / f"{index:02d}_{name}.mp4"
@@ -371,8 +401,9 @@ def render_character(index: int, name: str, cfg: dict, audio_override: Path | No
 
     accent = hex_to_rgb(cfg.get("accent", "#E07A5F"))
     bars = compute_bar_envelope(samples, sr, total_frames, num_bars=36)
-    base = build_static_canvas(index, name, cfg, accent)
+    base = build_static_canvas(index, name, cfg, accent, draw_static_quote=not bool(captions))
     vinyl = create_vinyl_sprite(560, accent)
+    f_caption = load_font(36, bold=False) if captions else None
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     cmd = [
@@ -440,6 +471,21 @@ def render_character(index: int, name: str, cfg: dict, audio_override: Path | No
                 color = accent if row[b] > 0.48 else TEXT_PRIMARY
                 draw.rounded_rectangle((x0, y0, x0 + bar_w, y1), radius=5, fill=color)
 
+            # Live synced SRT caption (if provided)
+            if captions and f_caption is not None:
+                t_now = f / FPS
+                active_text = ""
+                for s0, s1, txt in captions:
+                    if s0 <= t_now <= s1 + 0.15:
+                        active_text = txt
+                        break
+                if active_text:
+                    cap_lines = wrap_cjk_text(draw, active_text, f_caption, max_width=880)[:4]
+                    cap_y = 1430
+                    for idx_line, line in enumerate(cap_lines):
+                        lw = draw.textlength(line, font=f_caption)
+                        draw.text(((WIDTH - lw) / 2, cap_y + idx_line * 56), line, font=f_caption, fill=TEXT_PRIMARY)
+
             # Minimal playback progress bar
             prog = f / max(1, total_frames - 1)
             bar_x0, bar_x1, bar_y = 84, WIDTH - 84, 1732
@@ -487,6 +533,7 @@ def main() -> None:
     parser.add_argument("character", nargs="?", help="角色名稱（與 --all 擇一）")
     parser.add_argument("--all", action="store_true", help="批次輸出 voices.json 內所有角色")
     parser.add_argument("--audio", type=Path, help="指定自訂音檔路徑（僅單一角色模式有效）")
+    parser.add_argument("--srt", type=Path, help="指定同步字幕 .srt 路徑（顯示動態跟讀字幕）")
     args = parser.parse_args()
 
     voices: dict[str, dict] = json.loads(VOICES_FILE.read_text(encoding="utf-8"))
@@ -508,7 +555,7 @@ def main() -> None:
         sys.exit(f"找不到角色「{args.character}」，可用角色：{'、'.join(names)}")
 
     idx = names.index(args.character) + 1
-    render_character(idx, args.character, voices[args.character], audio_override=args.audio)
+    render_character(idx, args.character, voices[args.character], audio_override=args.audio, srt_override=args.srt)
 
 
 if __name__ == "__main__":
