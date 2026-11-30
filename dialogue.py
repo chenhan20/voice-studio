@@ -180,9 +180,28 @@ def synthesize_dialogue(script_path: Path, stem: str, gap_sec: float = 0.35) -> 
                         instruct=cfg.get("instruct", ""),
                     )
                 )
+            elif engine == "mlx-breeze":
+                gen_kwargs: dict = {"text": text}
+                if cfg.get("instruct"):
+                    gen_kwargs["instruct"] = cfg["instruct"]
+                if cfg.get("ref_audio") and cfg.get("ref_text"):
+                    ref_p = BASE_DIR / cfg["ref_audio"]
+                    if ref_p.is_file():
+                        gen_kwargs["ref_audio"] = str(ref_p)
+                        gen_kwargs["ref_text"] = cfg["ref_text"]
+                if cfg.get("cfg_scale") is not None:
+                    gen_kwargs["cfg_scale"] = float(cfg["cfg_scale"])
+                if cfg.get("temperature") is not None:
+                    gen_kwargs["temperature"] = float(cfg["temperature"])
+                results = list(model.generate(**gen_kwargs))
             else:
                 gen_kwargs = {"text": text}
-                if cfg.get("instruct"):
+                if cfg.get("ref_audio") and cfg.get("ref_text"):
+                    ref_p = BASE_DIR / cfg["ref_audio"]
+                    if ref_p.is_file():
+                        gen_kwargs["prompt_audio"] = str(ref_p)
+                        gen_kwargs["prompt_text"] = cfg["ref_text"]
+                elif cfg.get("instruct"):
                     gen_kwargs["instruct"] = cfg["instruct"]
                 results = list(model.generate(**gen_kwargs))
             chunks = [np.asarray(r.audio, dtype=np.float32).squeeze() for r in results]
