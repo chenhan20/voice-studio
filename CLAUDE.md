@@ -23,3 +23,8 @@ cd /Users/stevechuangmbp2024/Desktop/github/voice-studio
 - `熱血球評`：`mlx-qwen3-design` — 本機原創高亢激動現場球評，輸出 `.wav`
 
 產出檔案預設存在 `/Users/stevechuangmbp2024/Desktop/github/voice-studio/output/`。
+
+## 多角色對話與 Shorts 成片
+- 多角色對話腳本（`[角色名] 台詞`）：`.venv/bin/python dialogue.py <script.txt> [輸出檔名] --gap 0.35`
+- 產生 9:16 黑膠 YouTube Shorts：`.venv/bin/python youtube/render_short.py <角色名|--all>`
+- 標準 Agent Skill 說明見 `skills/voice-studio/SKILL.md`。
