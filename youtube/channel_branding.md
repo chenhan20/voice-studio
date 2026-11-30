@@ -19,7 +19,7 @@
 ✨ 想讓自己設計的角色登上這個頻道？
 歡迎到 GitHub 發 PR 投稿你的角色設定（voices.json），通過合併後就會幫你做成專屬黑膠 Shorts 並標註你的 GitHub ID！
 
-🔗 GitHub 開源專案：<貼上你的 GitHub Repo 連結>
+🔗 GitHub 開源專案：https://github.com/chenhan20/voice-studio
 ```
 
 ## 3. 視覺資產（已生成，直接上傳 YouTube Studio）

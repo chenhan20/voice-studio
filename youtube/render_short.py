@@ -304,7 +304,8 @@ def write_metadata(index: int, name: str, cfg: dict, video_path: Path, duration:
         f"👤 角色作者：@{author}\n\n"
         f"💬 試聽台詞：\n「{sample_text}」\n\n"
         f"---\n"
-        f"🎧 這個聲音完全免費開源！歡迎到 GitHub 下載使用，或發 PR 投稿你自己設計的角色聲線。\n"
+        f"🎧 這個聲音完全免費開源！歡迎到 GitHub 下載使用，或發 PR 投稿你自己設計的角色聲線：\n"
+        f"https://github.com/chenhan20/voice-studio\n"
         f"#Shorts #AI配音 #中文TTS #聲音黑膠館 #VoiceStudio #{tag}"
     )
     tags = [
