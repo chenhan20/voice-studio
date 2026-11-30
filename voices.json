@@ -148,6 +148,7 @@
     "accent": "#4ECDC4",
     "author": "voice-studio",
     "sample_file": "samples/微風學姊.wav",
+    "youtube_url": "https://youtube.com/shorts/tmEJTTnENW8",
     "sample_text": "欸，等一下齁！這支影片今天晚上八點要上線，長度三分鐘半。不是吧兄弟，你該不會還沒配音吧？",
     "description": "聯發科開源 Breeze-TTS-2 純正台灣腔，語助詞自然道地，適合台灣短影音與生活口播"
   },
@@ -160,6 +161,7 @@
     "accent": "#E9C46A",
     "author": "voice-studio",
     "sample_file": "samples/自然小姐.wav",
+    "youtube_url": "https://youtube.com/shorts/2JDVlZvlnNA",
     "sample_text": "欸，等一下齁！這支影片今天晚上八點要上線，長度三分鐘半。不是吧兄弟，你該不會還沒配音吧？",
     "description": "面壁智能 VoxCPM2 本機離線聲線，氣口停頓高度擬真，適合日常 Vlog、開箱與對話劇本"
   }

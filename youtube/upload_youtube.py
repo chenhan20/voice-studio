@@ -26,8 +26,8 @@ DEFAULT_SECRETS_DIR = Path(
 FALLBACK_SECRETS_DIR = ROOT_DIR / "youtube" / "secrets"
 
 SCOPES = [
+    "https://www.googleapis.com/auth/youtube",
     "https://www.googleapis.com/auth/youtube.upload",
-    "https://www.googleapis.com/auth/youtube.readonly",
 ]
 
 
@@ -57,6 +57,8 @@ def get_authenticated_service(secrets_dir: Path):
     creds = None
     if token_file.is_file():
         creds = Credentials.from_authorized_user_file(str(token_file), SCOPES)
+        if creds and not creds.has_scopes(SCOPES):
+            creds = None
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
@@ -142,8 +144,28 @@ def upload_one(youtube, meta: dict, privacy: str) -> str:
     return video_id
 
 
+def update_existing(youtube, video_id: str, meta: dict, privacy: str) -> str:
+    body = {
+        "id": video_id,
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta["description"],
+            "tags": meta.get("tags", []),
+            "categoryId": meta.get("category_id", "22"),
+            "defaultLanguage": "zh-Hant",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    resp = youtube.videos().update(part="snippet,status", body=body).execute()
+    print(f"[updated] {meta['character']} ({video_id}) -> {resp['snippet']['title']} ({privacy})")
+    return video_id
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Upload voice-studio Shorts to YouTube")
+    parser = argparse.ArgumentParser(description="Upload or update voice-studio Shorts on YouTube")
     parser.add_argument("character", nargs="?", help="角色名稱（與 --all 擇一）")
     parser.add_argument("--all", action="store_true", help="批次上傳全部尚未上傳的 Shorts")
     parser.add_argument(
@@ -154,6 +176,7 @@ def main() -> None:
     )
     parser.add_argument("--limit", type=int, default=0, help="最多上傳幾支（0 表示不限，預設免費配額每日最多 6 支）")
     parser.add_argument("--expected-channel", help="安全檢查：指定預期的 YouTube 頻道 ID，避免誤傳到其他頻道")
+    parser.add_argument("--update-video", help="更新已上傳影片的標題、說明、標籤與公開狀態（需搭配單一角色名稱）")
     parser.add_argument("--force", action="store_true", help="忽略已上傳紀錄，強制重新上傳")
     parser.add_argument("--dry-run", action="store_true", help="只印出將上傳的清單，不實際呼叫 API")
     args = parser.parse_args()
@@ -165,6 +188,25 @@ def main() -> None:
     secrets_dir = resolve_secrets_dir()
     ledger = load_uploaded_ledger(secrets_dir)
     metas = load_meta_files(args.character, args.all)
+
+    if args.update_video:
+        if len(metas) != 1:
+            raise SystemExit("--update-video 只能搭配單一角色使用")
+        m = metas[0]
+        if args.dry_run:
+            print(f"[dry-run update] {args.update_video} <- {m['title']} ({args.privacy})")
+            return
+        youtube = get_authenticated_service(secrets_dir)
+        ch_id, _ = verify_channel(youtube, args.expected_channel)
+        update_existing(youtube, args.update_video, m, privacy=args.privacy)
+        ledger[m["character"]] = {
+            "video_id": args.update_video,
+            "url": f"https://youtube.com/shorts/{args.update_video}",
+            "channel_id": ch_id,
+            "privacy": args.privacy,
+        }
+        save_uploaded_ledger(secrets_dir, ledger)
+        return
 
     if not args.force:
         metas = [m for m in metas if m["character"] not in ledger]
