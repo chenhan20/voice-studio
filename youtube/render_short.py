@@ -241,7 +241,15 @@ def build_static_canvas(
     top_y = 110
     draw.text((84, top_y), f"VOICE STUDIO  ·  NO. {index:02d}", font=f_header, fill=TEXT_MUTED)
 
-    engine_label = "QWEN3-TTS · 原創聲線" if "qwen3" in cfg.get("engine", "") else "EDGE-TTS · 雲端快出"
+    eng = cfg.get("engine", "")
+    if "breeze" in eng:
+        engine_label = "BREEZE-TTS-2 · 台灣腔"
+    elif "voxcpm" in eng:
+        engine_label = "VOXCPM2 · 自然口語"
+    elif "qwen3" in eng:
+        engine_label = "QWEN3-TTS · 原創聲線"
+    else:
+        engine_label = "EDGE-TTS · 雲端快出"
     badge_w = int(draw.textlength(engine_label, font=f_badge)) + 40
     badge_x1 = WIDTH - 84
     badge_x0 = badge_x1 - badge_w
@@ -291,7 +299,18 @@ def write_metadata(index: int, name: str, cfg: dict, video_path: Path, duration:
     META_DIR.mkdir(parents=True, exist_ok=True)
     tag = cfg.get("tag", "AI配音")
     engine = cfg.get("engine", "")
-    engine_desc = "本機 Qwen3-TTS VoiceDesign 原創聲線" if "qwen3" in engine else f"Edge-TTS ({cfg.get('voice', '')})"
+    if "breeze" in engine:
+        engine_desc = "聯發科開源 Breeze-TTS-2（本機 MLX 純正台灣腔）"
+        engine_tag = "BreezeTTS2"
+    elif "voxcpm" in engine:
+        engine_desc = "面壁智能 VoxCPM2（本機 MLX 自然口語）"
+        engine_tag = "VoxCPM2"
+    elif "qwen3" in engine:
+        engine_desc = "本機 Qwen3-TTS VoiceDesign 原創聲線"
+        engine_tag = "Qwen3TTS"
+    else:
+        engine_desc = f"Edge-TTS ({cfg.get('voice', '')})"
+        engine_tag = "EdgeTTS"
     author = cfg.get("author", "voice-studio")
     sample_text = cfg.get("sample_text", "")
 
@@ -318,7 +337,7 @@ def write_metadata(index: int, name: str, cfg: dict, video_path: Path, duration:
         "聲音黑膠館",
         name,
         tag,
-        "Qwen3TTS" if "qwen3" in engine else "EdgeTTS",
+        engine_tag,
     ]
     meta = {
         "index": index,

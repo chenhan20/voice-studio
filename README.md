@@ -43,6 +43,8 @@
 | 08 | **江湖說書伯** | 華語（偏大陸普通話） | `#懸疑說書` | `mlx-qwen3-design` | 58 歲低沉滄桑說書大叔，適合怪談與武俠 | [▶ 試聽](https://youtube.com/shorts/-Yil_2fKJWM) |
 | 09 | **毒舌御姐** | 華語（偏大陸普通話） | `#毒舌御姐` | `mlx-qwen3-design` | 28 歲冷豔反諷女聲，適合職場與迷因吐槽 | [▶ 試聽](https://youtube.com/shorts/xm2pptIz8Tg) |
 | 10 | **熱血球評** | 華語（偏大陸普通話） | `#熱血球評` | `mlx-qwen3-design` | 32 歲高亢激動球評，適合絕殺高光剪輯 | [▶ 試聽](https://youtube.com/shorts/WAB18Xj_Sdo) |
+| 11 | **微風學姊** | 台灣華語（聯發科 Breeze-TTS-2） | `#台灣口語` | `mlx-breeze` | 聯發科開源純正台灣腔，語助詞超自然 | 即將上架 |
+| 12 | **自然小姐** | 華語（面壁 VoxCPM2） | `#自然口語` | `mlx-voxcpm2` | 面壁智能本機離線，氣口停頓高度擬真 | 即將上架 |
 
 ---
 
@@ -105,6 +107,8 @@ uv pip install --python .venv/bin/python -e ".[youtube]"
 `voice-studio` 定位為**統一的角色選聲＋試聽＋配樂混音層**，底層直接引進並封裝以下優秀開源引擎：
 - [rany2/edge-tts](https://github.com/rany2/edge-tts) — 輕量免金鑰雲端神經網路語音與 SRT 字幕
 - [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) — 阿里開源自然語言 VoiceDesign 與聲音克隆模型
+- [MediaTek Research Breeze-TTS-2](https://huggingface.co/mlx-community/Breeze-TTS-2-mlx-4bit) — 聯發科開源純正台灣華語 TTS 模型
+- [OpenBMB VoxCPM2](https://huggingface.co/mlx-community/VoxCPM2-4bit) — 面壁智能高擬真中文口語模型
 - [Neywa-Labs/mlx-audio](https://github.com/Neywa-Labs/mlx-audio) — Apple Silicon 原生 MLX 語音推論框架
 
 未來也歡迎透過 PR 擴充支援更多開源 TTS 引擎（如 Kokoro、CosyVoice、F5-TTS 等）！

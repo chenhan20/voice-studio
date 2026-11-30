@@ -138,5 +138,29 @@
     "youtube_url": "https://youtube.com/shorts/WAB18Xj_Sdo",
     "sample_text": "最後三秒！假動作晃飛防守者，後撤步直接拔起三分出手！進啦！壓哨絕殺！全場觀眾徹底瘋狂了！",
     "description": "原創虛擬聲線：高亢激動的現場球評，適合籃球／電競高光剪輯與熱血絕殺時刻"
+  },
+  "微風學姊": {
+    "engine": "mlx-breeze",
+    "model": "mlx-community/Breeze-TTS-2-mlx-4bit",
+    "instruct": "自然親切、活潑略帶吐槽感的台灣華語年輕女聲",
+    "region": "台灣華語（聯發科 Breeze-TTS-2）",
+    "tag": "台灣口語",
+    "accent": "#4ECDC4",
+    "author": "voice-studio",
+    "sample_file": "samples/微風學姊.wav",
+    "sample_text": "欸，等一下齁！這支影片今天晚上八點要上線，長度三分鐘半。不是吧兄弟，你該不會還沒配音吧？",
+    "description": "聯發科開源 Breeze-TTS-2 純正台灣腔，語助詞自然道地，適合台灣短影音與生活口播"
+  },
+  "自然小姐": {
+    "engine": "mlx-voxcpm2",
+    "model": "mlx-community/VoxCPM2-4bit",
+    "instruct": "自然口語、略帶吐槽與活力的年輕華語女聲",
+    "region": "華語（面壁 VoxCPM2）",
+    "tag": "自然口語",
+    "accent": "#E9C46A",
+    "author": "voice-studio",
+    "sample_file": "samples/自然小姐.wav",
+    "sample_text": "欸，等一下齁！這支影片今天晚上八點要上線，長度三分鐘半。不是吧兄弟，你該不會還沒配音吧？",
+    "description": "面壁智能 VoxCPM2 本機離線聲線，氣口停頓高度擬真，適合日常 Vlog、開箱與對話劇本"
   }
 }

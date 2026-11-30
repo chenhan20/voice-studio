@@ -149,8 +149,14 @@ def synthesize_dialogue(script_path: Path, stem: str, gap_sec: float = 0.35) -> 
 
         if engine == "edge-tts":
             wav = asyncio.run(synth_edge_line(cfg, text))
-        elif engine in ("mlx-qwen3", "mlx-qwen3-design"):
-            model_id = cfg.get("model", "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit")
+        elif engine in ("mlx-qwen3", "mlx-qwen3-design", "mlx-breeze", "mlx-voxcpm2"):
+            default_models = {
+                "mlx-qwen3": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
+                "mlx-qwen3-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+                "mlx-breeze": "mlx-community/Breeze-TTS-2-mlx-4bit",
+                "mlx-voxcpm2": "mlx-community/VoxCPM2-4bit",
+            }
+            model_id = cfg.get("model", default_models[engine])
             if model_id not in mlx_models:
                 from mlx_audio.tts.utils import load_model
 
@@ -165,7 +171,7 @@ def synthesize_dialogue(script_path: Path, stem: str, gap_sec: float = 0.35) -> 
                         instruct=cfg.get("instruct", ""),
                     )
                 )
-            else:
+            elif engine == "mlx-qwen3":
                 results = list(
                     model.generate_custom_voice(
                         text=text,
@@ -174,6 +180,11 @@ def synthesize_dialogue(script_path: Path, stem: str, gap_sec: float = 0.35) -> 
                         instruct=cfg.get("instruct", ""),
                     )
                 )
+            else:
+                gen_kwargs = {"text": text}
+                if cfg.get("instruct"):
+                    gen_kwargs["instruct"] = cfg["instruct"]
+                results = list(model.generate(**gen_kwargs))
             chunks = [np.asarray(r.audio, dtype=np.float32).squeeze() for r in results]
             raw_wav = np.concatenate(chunks) if len(chunks) > 1 else chunks[0]
             sr = int(getattr(results[0], "sample_rate", getattr(model, "sample_rate", TARGET_SR)))

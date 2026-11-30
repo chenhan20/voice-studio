@@ -523,8 +523,10 @@
     <section class="controls">
       <div class="tabs" id="filterTabs">
         <button class="tab active" data-filter="all">全部角色</button>
-        <button class="tab" data-filter="mlx-qwen3-design">Qwen3-TTS 原創聲線</button>
-        <button class="tab" data-filter="edge-tts">Edge-TTS 雲端快出</button>
+        <button class="tab" data-filter="mlx-breeze">Breeze-TTS-2 台灣腔</button>
+        <button class="tab" data-filter="mlx-voxcpm2">VoxCPM2 自然口語</button>
+        <button class="tab" data-filter="mlx-qwen3-design">Qwen3-TTS 原創</button>
+        <button class="tab" data-filter="edge-tts">Edge-TTS 雲端</button>
       </div>
       <input class="search-box" id="searchInput" type="search" placeholder="搜尋角色、風格標籤或描述..." />
     </section>
@@ -674,10 +676,17 @@
       filtered.forEach(item => {
         const { index, name, cfg } = item;
         const accent = cfg.accent || '#e07a5f';
-        const isQwen = (cfg.engine || '').includes('qwen3');
-        const engineBadge = isQwen ? 'Qwen3-TTS 原創' : 'Edge-TTS 雲端';
-        const recipeText = isQwen
-          ? cfg.instruct
+        const eng = cfg.engine || '';
+        const isPromptEngine = eng.includes('qwen3') || eng.includes('breeze') || eng.includes('voxcpm');
+        const engineBadge = eng.includes('breeze')
+          ? 'Breeze-TTS-2 台灣腔'
+          : eng.includes('voxcpm')
+            ? 'VoxCPM2 自然口語'
+            : eng.includes('qwen3')
+              ? 'Qwen3-TTS 原創'
+              : 'Edge-TTS 雲端';
+        const recipeText = isPromptEngine
+          ? (cfg.instruct || cfg.model)
           : `voice: ${cfg.voice} | rate: ${cfg.rate || '+0%'} | pitch: ${cfg.pitch || '+0Hz'}`;
         const cliCmd = `.venv/bin/python speak.py ${name} "${cfg.sample_text || '你好，歡迎使用 voice-studio！'}"`;
 

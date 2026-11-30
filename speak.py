@@ -36,17 +36,18 @@ async def run_edge_tts(cfg: dict, text: str, stem: str) -> None:
     print(f"[edge-tts] 字幕：{srt_path}")
 
 
-def run_mlx_qwen3(cfg: dict, text: str, stem: str) -> None:
+def run_mlx_model(cfg: dict, text: str, stem: str) -> None:
     import numpy as np
     import soundfile as sf
     from mlx_audio.tts.utils import load_model
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     wav_path = OUT_DIR / f"{stem}.wav"
-    model_id = cfg.get("model", "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit")
-    model = load_model(model_id)
+    engine = cfg["engine"]
 
-    if cfg["engine"] == "mlx-qwen3-design":
+    if engine == "mlx-qwen3-design":
+        model_id = cfg.get("model", "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit")
+        model = load_model(model_id)
         results = list(
             model.generate_voice_design(
                 text=text,
@@ -54,7 +55,9 @@ def run_mlx_qwen3(cfg: dict, text: str, stem: str) -> None:
                 instruct=cfg.get("instruct", ""),
             )
         )
-    else:
+    elif engine == "mlx-qwen3":
+        model_id = cfg.get("model", "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit")
+        model = load_model(model_id)
         results = list(
             model.generate_custom_voice(
                 text=text,
@@ -63,11 +66,30 @@ def run_mlx_qwen3(cfg: dict, text: str, stem: str) -> None:
                 instruct=cfg.get("instruct", ""),
             )
         )
+    elif engine == "mlx-breeze":
+        model_id = cfg.get("model", "mlx-community/Breeze-TTS-2-mlx-4bit")
+        model = load_model(model_id)
+        kwargs = {"text": text}
+        if cfg.get("instruct"):
+            kwargs["instruct"] = cfg["instruct"]
+        if cfg.get("voice"):
+            kwargs["voice"] = cfg["voice"]
+        results = list(model.generate(**kwargs))
+    elif engine == "mlx-voxcpm2":
+        model_id = cfg.get("model", "mlx-community/VoxCPM2-4bit")
+        model = load_model(model_id)
+        kwargs = {"text": text}
+        if cfg.get("instruct"):
+            kwargs["instruct"] = cfg["instruct"]
+        results = list(model.generate(**kwargs))
+    else:
+        raise SystemExit(f"不支援的 MLX 引擎：{engine}")
+
     chunks = [np.asarray(r.audio, dtype=np.float32).squeeze() for r in results]
     audio = np.concatenate(chunks) if len(chunks) > 1 else chunks[0]
     sr = getattr(results[0], "sample_rate", getattr(model, "sample_rate", 24000))
     sf.write(wav_path, audio, sr)
-    print(f"[mlx-qwen3] 音檔：{wav_path}")
+    print(f"[{engine}] 音檔：{wav_path}")
 
 
 def main() -> None:
@@ -92,8 +114,8 @@ def main() -> None:
 
     if cfg["engine"] == "edge-tts":
         asyncio.run(run_edge_tts(cfg, text, stem))
-    elif cfg["engine"] in ("mlx-qwen3", "mlx-qwen3-design"):
-        run_mlx_qwen3(cfg, text, stem)
+    elif cfg["engine"] in ("mlx-qwen3", "mlx-qwen3-design", "mlx-breeze", "mlx-voxcpm2"):
+        run_mlx_model(cfg, text, stem)
     else:
         raise SystemExit(f"不支援的引擎：{cfg['engine']}")
 
