@@ -180,5 +180,21 @@
     "sample_file": "samples/台味幹話哥.wav",
     "sample_text": "欸不是啦兄弟，你剛剛那波操作我看完真的直接笑出來！你跟我說這叫戰術？這根本就是買一送一免費送頭好不好，太誇張了啦！",
     "description": "聯發科 Breeze-TTS-2 純正台灣男聲，開朗帶綜藝幹話感，適合遊戲／球賽吐槽與兄弟互嘴短影音"
+  },
+  "撒嬌甜心妹": {
+    "engine": "mlx-breeze",
+    "model": "mlx-community/Breeze-TTS-2-mlx-4bit",
+    "instruct": "23歲聲音甜美軟糯的台灣年輕女聲，非常愛撒嬌、語氣發嗲輕柔、尾音微微拉長上揚，帶著甜滋滋的笑意和親暱感",
+    "ref_audio": "samples/撒嬌甜心妹.wav",
+    "ref_text": "哥哥～人家今天剪片剪到好累喔，你不要一直玩手機嘛，快點過來幫我看這段配音好不好啦，拜託你了嘛～",
+    "temperature": 0.78,
+    "cfg_scale": 2.2,
+    "region": "台灣華語（聯發科 Breeze-TTS-2）",
+    "tag": "撒嬌甜妹",
+    "accent": "#F48FB1",
+    "author": "voice-studio",
+    "sample_file": "samples/撒嬌甜心妹.wav",
+    "sample_text": "哥哥～人家今天剪片剪到好累喔，你不要一直玩手機嘛，快點過來幫我看這段配音好不好啦，拜託你了嘛～",
+    "description": "聯發科 Breeze-TTS-2 純正台灣甜美撒嬌女聲，節奏輕快軟萌，適合互動短劇、反差萌與甜系口播"
   }
 }

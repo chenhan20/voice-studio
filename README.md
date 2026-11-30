@@ -46,6 +46,7 @@
 | 11 | **微風學姊** | 台灣華語（聯發科 Breeze-TTS-2） | `#台灣口語` | `mlx-breeze` | 聯發科開源純正台灣腔，語助詞超自然 | [▶ 試聽](https://youtube.com/shorts/tmEJTTnENW8) |
 | 12 | **自然小姐** | 華語（面壁 VoxCPM2） | `#自然口語` | `mlx-voxcpm2` | 面壁智能本機離線，氣口停頓高度擬真 | [▶ 試聽](https://youtube.com/shorts/2JDVlZvlnNA) |
 | 13 | **台味幹話哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#台味幹話` | `mlx-breeze` | 純正台灣男聲，開朗帶綜藝幹話吐槽感 | 即將上架 |
+| 14 | **撒嬌甜心妹** | 台灣華語（聯發科 Breeze-TTS-2） | `#撒嬌甜妹` | `mlx-breeze` | 純正台灣甜美撒嬌女聲，輕快軟萌反差感 | 即將上架 |
 
 ---
 
