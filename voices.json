@@ -4,6 +4,10 @@
     "voice": "zh-CN-YunjianNeural",
     "rate": "+0%",
     "pitch": "+0Hz",
+    "tag": "武俠科普",
+    "accent": "#C89B6E",
+    "author": "voice-studio",
+    "sample_text": "他強由他強，清風拂山岡；他橫由他橫，明月照大江。江湖路遠，真正決定勝負的，是心裡那口定下來的氣。",
     "description": "沉穩有力、適合念正經八百的科普／武俠／深度解說"
   },
   "谷歌小姐": {
@@ -11,6 +15,10 @@
     "voice": "zh-TW-HsiaoChenNeural",
     "rate": "+12%",
     "pitch": "+0Hz",
+    "tag": "搞笑吐槽",
+    "accent": "#E07A5F",
+    "author": "voice-studio",
+    "sample_text": "不是吧兄弟，每天設八個鬧鐘結果全按掉，最後是靠遲到的恐懼把自己嚇醒的？",
     "description": "台灣女聲、語速輕快，適合搞笑吐槽／短影音節奏"
   },
   "浮誇快嘴哥": {
@@ -18,6 +26,10 @@
     "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "language": "Chinese",
     "instruct": "45歲熱血誇張的華語男聲，嗓門洪亮、語速飛快、語調起伏戲劇張力極強，講到重點會突然拉高音調加重語氣，充滿台灣綜藝式講古與爆笑吐槽的能量",
+    "tag": "綜藝快嘴",
+    "accent": "#F2A541",
+    "author": "voice-studio",
+    "sample_text": "注意看這波轉點戰術！三秒內同步交叉火力收割，這就是標準的假攻真切！",
     "description": "原創虛擬聲線：高能量快嘴、大起伏綜藝感，適合誇張吐槽與熱血講解"
   },
   "犀利戰術哥": {
@@ -25,6 +37,76 @@
     "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "language": "Chinese",
     "instruct": "35歲專業犀利的華語男聲，中低音帶點磁性，語速偏快但咬字極度乾淨俐落，關鍵詞重音分明、語調起伏充滿激昂的戰術分析說服力",
+    "tag": "戰術分析",
+    "accent": "#5B8FB9",
+    "author": "voice-studio",
+    "sample_text": "一號位丟閃光逼退架槍位，二號位貼牆搶佔制高點，等煙霧落地後三秒內同步收割。",
     "description": "原創虛擬聲線：明快犀利、有抑揚頓挫的專業戰術分析師"
+  },
+  "陽光小哥": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+8%",
+    "pitch": "+2Hz",
+    "tag": "青春精華",
+    "accent": "#6BBF8E",
+    "author": "voice-studio",
+    "sample_text": "哈囉各位！今天這球真的太離譜了，零點八秒壓哨絕殺，全場直接炸鍋，快來看慢動作重播！",
+    "description": "開朗輕快的年輕男聲，適合球賽／遊戲精華、開箱與活潑節奏短影音"
+  },
+  "知性姊姊": {
+    "engine": "edge-tts",
+    "voice": "zh-TW-HsiaoYuNeural",
+    "rate": "-4%",
+    "pitch": "-2Hz",
+    "tag": "深夜療癒",
+    "accent": "#B5838D",
+    "author": "voice-studio",
+    "sample_text": "夜深了，你是不是又在為還沒發生的事焦慮呢？多數讓我們失眠的煩惱，過了三個月後都只是人生裡的一場小雨。",
+    "description": "溫柔沉靜的台灣女聲，語速舒緩有質感，適合深夜電台、療癒故事與深度科普"
+  },
+  "新聞主播": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-YunyangNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "tag": "新聞資訊",
+    "accent": "#4A7C9B",
+    "author": "voice-studio",
+    "sample_text": "最新數據顯示，今年全球短影音創作者的AI配音使用率成長超過兩百個百分點，關鍵就在於多角色聲線能大幅提升完播率。",
+    "description": "專業俐落的資訊播報男聲，字正腔圓，適合科技快訊、財經數據與條列式乾貨"
+  },
+  "江湖說書伯": {
+    "engine": "mlx-qwen3-design",
+    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "language": "Chinese",
+    "instruct": "58歲低沉沙啞帶有磁性與滄桑感的華語大叔男聲，像在深夜茶館說書一樣語速不疾不徐，停頓充滿懸念與戲劇張力，尾音微沉帶有江湖氣與神秘感",
+    "tag": "懸疑說書",
+    "accent": "#A47148",
+    "author": "voice-studio",
+    "sample_text": "話說當年紫禁之巔，月黑風高，兩大高手對峙整整一炷香的時間。最後決定生死的，竟然是藏在袖子裡的那半枚銅錢。",
+    "description": "原創虛擬聲線：低沉滄桑說書大叔，適合懸疑怪談、歷史典故與武俠故事"
+  },
+  "毒舌御姐": {
+    "engine": "mlx-qwen3-design",
+    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "language": "Chinese",
+    "instruct": "28歲冷豔俐落的華語御姐女聲，音色偏中低帶著一絲慵懶與不屑，語速輕快有節奏感，講到吐槽處會微微上揚帶著反諷笑意，充滿高冷毒舌與反差吐槽魅力",
+    "tag": "毒舌御姐",
+    "accent": "#9D6B9E",
+    "author": "voice-studio",
+    "sample_text": "拜託，你該不會真的以為熬夜改簡報，老闆就會感動到幫你加薪吧？醒醒吧，他明天只會問你字體怎麼不夠大氣。",
+    "description": "原創虛擬聲線：冷豔反諷的毒舌御姐，適合職場吐槽、迷因點評與反轉劇情"
+  },
+  "熱血球評": {
+    "engine": "mlx-qwen3-design",
+    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "language": "Chinese",
+    "instruct": "32歲極度亢奮的華語體育賽事球評男聲，聲線高亢飽滿、充滿腎上腺素，語速緊湊如連珠炮，關鍵瞬間音量拔高、語氣激動，彷彿現場轉播絕殺時刻",
+    "tag": "熱血球評",
+    "accent": "#D94F4F",
+    "author": "voice-studio",
+    "sample_text": "最後三秒！假動作晃飛防守者，後撤步直接拔起三分出手！進啦！壓哨絕殺！全場觀眾徹底瘋狂了！",
+    "description": "原創虛擬聲線：高亢激動的現場球評，適合籃球／電競高光剪輯與熱血絕殺時刻"
   }
 }

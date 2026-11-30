@@ -6,3 +6,6 @@ output/*
 !output/.gitkeep
 references/*.wav
 references/*.mp3
+client_secret*.json
+token.json
+youtube/secrets/

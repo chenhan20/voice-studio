@@ -13,7 +13,13 @@ cd /Users/stevechuangmbp2024/Desktop/github/voice-studio
 ## 可用角色（詳見 `voices.json`）
 - `正經哥`：`edge-tts` (`zh-CN-YunjianNeural`, rate `+0%`) — 沉穩有力、正經解說，輸出 `.mp3` + `.srt`
 - `谷歌小姐`：`edge-tts` (`zh-TW-HsiaoChenNeural`, rate `+12%`) — 台灣女聲快節奏吐槽，輸出 `.mp3` + `.srt`
+- `陽光小哥`：`edge-tts` (`zh-CN-YunxiNeural`, rate `+8%`, pitch `+2Hz`) — 開朗輕快年輕男聲，輸出 `.mp3` + `.srt`
+- `知性姊姊`：`edge-tts` (`zh-TW-HsiaoYuNeural`, rate `-4%`, pitch `-2Hz`) — 溫柔沉靜台灣女聲，輸出 `.mp3` + `.srt`
+- `新聞主播`：`edge-tts` (`zh-CN-YunyangNeural`, rate `+6%`) — 專業俐落資訊播報男聲，輸出 `.mp3` + `.srt`
 - `浮誇快嘴哥`：`mlx-qwen3-design` — 本機原創高能量快嘴男聲，輸出 `.wav`
 - `犀利戰術哥`：`mlx-qwen3-design` — 本機原創專業戰術分析男聲，輸出 `.wav`
+- `江湖說書伯`：`mlx-qwen3-design` — 本機原創低沉滄桑說書大叔，輸出 `.wav`
+- `毒舌御姐`：`mlx-qwen3-design` — 本機原創冷豔反諷毒舌女聲，輸出 `.wav`
+- `熱血球評`：`mlx-qwen3-design` — 本機原創高亢激動現場球評，輸出 `.wav`
 
 產出檔案預設存在 `/Users/stevechuangmbp2024/Desktop/github/voice-studio/output/`。
