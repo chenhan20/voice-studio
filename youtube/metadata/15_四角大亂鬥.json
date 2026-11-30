@@ -1,0 +1,22 @@
+{
+  "index": 15,
+  "character": "四角大亂鬥",
+  "video_path": "output/youtube/battle_11_14.mp4",
+  "duration_sec": 57.0,
+  "title": "【AI配音小劇場】微風學姊×台味幹話哥×撒嬌甜心妹×自然小姐 搶主角大亂鬥！#Shorts",
+  "description": "🔥 當 4 位開源中文 AI 配音角色聚在一起搶當短影音主角，誰會勝出？\n\n🎙️ 演出角色（全部免費開源）：\n• #11 微風學姊（聯發科 Breeze-TTS-2｜台灣華語）\n• #12 自然小姐（面壁智能 VoxCPM2｜自然口語）\n• #13 台味幹話哥（聯發科 Breeze-TTS-2｜台灣男聲）\n• #14 撒嬌甜心妹（聯發科 Breeze-TTS-2｜甜系撒嬌）\n\n---\n🌐 線上黑膠試聽館：https://chenhan20.github.io/voice-studio/\n💻 GitHub 開源免費下載＆多角色對話腳本（dialogue.py）：\nhttps://github.com/chenhan20/voice-studio\n#Shorts #AI配音 #台灣腔TTS #BreezeTTS2 #VoxCPM2 #多角色配音 #聲音黑膠館 #VoiceStudio",
+  "tags": [
+    "Shorts",
+    "AI配音",
+    "中文TTS",
+    "台灣腔TTS",
+    "BreezeTTS2",
+    "VoxCPM2",
+    "多角色配音",
+    "聲音黑膠館",
+    "VoiceStudio",
+    "台味幹話哥",
+    "撒嬌甜心妹"
+  ],
+  "category_id": "22"
+}
