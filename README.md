@@ -44,7 +44,7 @@
 | 09 | **毒舌御姐** | 華語（偏大陸普通話） | `#毒舌御姐` | `mlx-qwen3-design` | 28 歲冷豔反諷女聲，適合職場與迷因吐槽 | [▶ 試聽](https://youtube.com/shorts/xm2pptIz8Tg) |
 | 10 | **熱血球評** | 華語（偏大陸普通話） | `#熱血球評` | `mlx-qwen3-design` | 32 歲高亢激動球評，適合絕殺高光剪輯 | [▶ 試聽](https://youtube.com/shorts/WAB18Xj_Sdo) |
 | 11 | **微風學姊** | 台灣華語（聯發科 Breeze-TTS-2） | `#台灣口語` | `mlx-breeze` | 聯發科開源純正台灣腔，語助詞超自然 | [▶ 試聽](https://youtube.com/shorts/tmEJTTnENW8) |
-| 12 | **自然小姐** | 華語（面壁 VoxCPM2） | `#自然口語` | `mlx-voxcpm2` | 面壁智能本機離線，氣口停頓高度擬真 | [▶ 試聽](https://youtube.com/shorts/2JDVlZvlnNA) |
+| 12 | **自然小姐** | 台灣華語（聯發科 Breeze-TTS-2） | `#自然口語` | `mlx-breeze` | 溫柔知性台灣女聲，語氣自然像朋友聊天 | [▶ 試聽](https://youtube.com/shorts/2JDVlZvlnNA) |
 | 13 | **台味幹話哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#台味幹話` | `mlx-breeze` | 純正台灣男聲，開朗帶綜藝幹話吐槽感 | 即將上架 |
 | 14 | **撒嬌甜心妹** | 台灣華語（聯發科 Breeze-TTS-2） | `#撒嬌甜妹` | `mlx-breeze` | 純正台灣甜美撒嬌女聲，輕快軟萌反差感 | 即將上架 |
 
