@@ -1,0 +1,21 @@
+{
+  "index": 16,
+  "character": "CD-Pro2音響黑店",
+  "video_path": "output/youtube/cdpro2_ep2.mp4",
+  "duration_sec": 44.8,
+  "title": "【AI配音致敬】CD-Pro2 第二集：音響黑店｜你的表情很變態ㄝ！全部十萬要刷卡！#Shorts",
+  "description": "💿 致敬 2004 年台灣網路神級迷因《無間道之 CD-PRO2》第二集：音響黑店！\n全片使用開源免費中文 AI 角色聲線在本機離線配音重演：\n\n🎙️ 演出陣容：\n• 肚爛明 → 台味幹話哥（聯發科 Breeze-TTS-2｜台灣男聲）\n• GY 仁 → 微風學姊（聯發科 Breeze-TTS-2｜台灣女聲）\n• 經典插曲 → 自然小姐（面壁 VoxCPM2）\n\n---\n🌐 線上黑膠試聽館：https://chenhan20.github.io/voice-studio/\n💻 GitHub 開源免費下載＆多角色劇本（scripts/cdpro2_ep2.txt）：\nhttps://github.com/chenhan20/voice-studio\n#Shorts #CDPro2 #無間道惡搞 #AI配音 #台灣腔TTS #BreezeTTS2 #聲音黑膠館 #VoiceStudio",
+  "tags": [
+    "Shorts",
+    "CDPro2",
+    "無間道",
+    "AI配音",
+    "台灣腔TTS",
+    "BreezeTTS2",
+    "VoxCPM2",
+    "聲音黑膠館",
+    "VoiceStudio",
+    "限量是殘酷的"
+  ],
+  "category_id": "22"
+}
