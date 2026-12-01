@@ -187,7 +187,8 @@
     "author": "voice-studio",
     "sample_file": "samples/台味幹話哥.wav",
     "sample_text": "欸不是啦兄弟，你剛剛那波操作我看完真的直接笑出來！你跟我說這叫戰術？這根本就是買一送一免費送頭好不好，太誇張了啦！",
-    "description": "聯發科 Breeze-TTS-2 純正台灣男聲，開朗帶綜藝幹話感，適合遊戲／球賽吐槽與兄弟互嘴短影音"
+    "description": "聯發科 Breeze-TTS-2 純正台灣男聲，開朗帶綜藝幹話感，適合遊戲／球賽吐槽與兄弟互嘴短影音",
+    "youtube_url": "https://youtube.com/shorts/VQKORNuT9Ng"
   },
   "撒嬌甜心妹": {
     "engine": "mlx-breeze",
@@ -203,7 +204,8 @@
     "author": "voice-studio",
     "sample_file": "samples/撒嬌甜心妹.wav",
     "sample_text": "哥哥～人家今天剪片剪到好累喔，你不要一直玩手機嘛，快點過來幫我看這段配音好不好啦，拜託你了嘛～",
-    "description": "聯發科 Breeze-TTS-2 純正台灣甜美撒嬌女聲，節奏輕快軟萌，適合互動短劇、反差萌與甜系口播"
+    "description": "聯發科 Breeze-TTS-2 純正台灣甜美撒嬌女聲，節奏輕快軟萌，適合互動短劇、反差萌與甜系口播",
+    "youtube_url": "https://youtube.com/shorts/WG-z0hdco6I"
   },
   "美鳳阿姨": {
     "engine": "mlx-breeze",
@@ -219,7 +221,8 @@
     "author": "voice-studio",
     "sample_file": "samples/美鳳阿姨.wav",
     "sample_text": "哎唷喂呀！隔壁攤那個花生賣得比我貴十塊，結果裡面全都是空的！夭壽喔，這哪能吃啦！來來來，阿姨今天這盤炒螺肉保證現撈夠味，再嫌我就送你一罐手工辣椒醬，別走啊！",
-    "description": "聯發科 Breeze-TTS-2 道地台灣熱炒店／菜市場老闆娘，中氣十足帶爽朗笑聲，生活搞笑張力拉滿"
+    "description": "聯發科 Breeze-TTS-2 道地台灣熱炒店／菜市場老闆娘，中氣十足帶爽朗笑聲，生活搞笑張力拉滿",
+    "youtube_url": "https://youtube.com/shorts/syJsp00z5NI"
   },
   "加班阿宅": {
     "engine": "mlx-breeze",
@@ -235,7 +238,8 @@
     "author": "voice-studio",
     "sample_file": "samples/加班阿宅.wav",
     "sample_text": "已經連續三天半夜兩點改這該死的程式……老闆還在那邊講什麼這只是小調整。天啊！螢幕怎麼又藍屏了？乾脆直接原地往生算了……",
-    "description": "聯發科 Breeze-TTS-2 厭世台灣工程師男聲，自帶無奈嘆氣與爆氣反差，適合科技迷因與社畜職場吐槽"
+    "description": "聯發科 Breeze-TTS-2 厭世台灣工程師男聲，自帶無奈嘆氣與爆氣反差，適合科技迷因與社畜職場吐槽",
+    "youtube_url": "https://youtube.com/shorts/eqhw56Ixp-U"
   },
   "都市傳說哥": {
     "engine": "mlx-breeze",
@@ -251,7 +255,8 @@
     "author": "voice-studio",
     "sample_file": "samples/都市傳說哥.wav",
     "sample_text": "聽說……深夜十一點以後搭上最後一班捷運，千萬不要看車窗倒影。因為那裡站著的，可能不是你……你真的確定，剛剛按電梯的人是你自己嗎？",
-    "description": "聯發科 Breeze-TTS-2 神秘壓低氣音的台灣說書男聲，懸念停頓感極強，適合靈異怪談與未解之謎"
+    "description": "聯發科 Breeze-TTS-2 神秘壓低氣音的台灣說書男聲，懸念停頓感極強，適合靈異怪談與未解之謎",
+    "youtube_url": "https://youtube.com/shorts/NBS57DNyV5E"
   },
   "深夜DJ": {
     "engine": "mlx-breeze",
@@ -267,6 +272,7 @@
     "author": "voice-studio",
     "sample_file": "samples/深夜DJ.wav",
     "sample_text": "嗨，深夜還沒睡的靈魂……今天又受委屈了嗎？沒關係，讓這段聲音陪你把燈關上。深呼吸，把那些不快樂都留在今晚吧……晚安。",
-    "description": "聯發科 Breeze-TTS-2 溫柔低沉氣音台灣男聲，舒緩鬆弛，適合深夜電台、書評與情感金句哄睡"
+    "description": "聯發科 Breeze-TTS-2 溫柔低沉氣音台灣男聲，舒緩鬆弛，適合深夜電台、書評與情感金句哄睡",
+    "youtube_url": "https://youtube.com/shorts/mccpguH6azE"
   }
 }

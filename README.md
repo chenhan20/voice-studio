@@ -45,12 +45,16 @@
 | 10 | **熱血球評** | 華語（偏大陸普通話） | `#熱血球評` | `mlx-qwen3-design` | 32 歲高亢激動球評，適合絕殺高光剪輯 | [▶ 試聽](https://youtube.com/shorts/WAB18Xj_Sdo) |
 | 11 | **微風學姊** | 台灣華語（聯發科 Breeze-TTS-2） | `#台灣口語` | `mlx-breeze` | 聯發科開源純正台灣腔，語助詞超自然 | [▶ 試聽](https://youtube.com/shorts/tmEJTTnENW8) |
 | 12 | **自然小姐** | 台灣華語（聯發科 Breeze-TTS-2） | `#自然口語` | `mlx-breeze` | 溫柔知性台灣女聲，語氣自然像朋友聊天 | [▶ 試聽](https://youtube.com/shorts/2JDVlZvlnNA) |
-| 13 | **台味幹話哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#台味幹話` | `mlx-breeze` | 純正台灣男聲，開朗帶綜藝幹話吐槽感 | 即將上架 |
-| 14 | **撒嬌甜心妹** | 台灣華語（聯發科 Breeze-TTS-2） | `#撒嬌甜妹` | `mlx-breeze` | 純正台灣甜美撒嬌女聲，輕快軟萌反差感 | 即將上架 |
-| 15 | **美鳳阿姨** | 台灣華語（聯發科 Breeze-TTS-2） | `#熱炒阿姨` | `mlx-breeze` | 52 歲台灣菜市場／熱炒店老闆娘，中氣十足帶笑聲 | 即將上架 |
-| 16 | **加班阿宅** | 台灣華語（聯發科 Breeze-TTS-2） | `#厭世社畜` | `mlx-breeze` | 30 歲厭世台灣工程師，嘆氣與爆氣吐槽反差 | 即將上架 |
-| 17 | **都市傳說哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#懸疑怪談` | `mlx-breeze` | 35 歲神秘壓低氣音台灣說書男聲，懸疑張力強 | 即將上架 |
-| 18 | **深夜DJ** | 台灣華語（聯發科 Breeze-TTS-2） | `#深夜療癒` | `mlx-breeze` | 33 歲溫柔低沉氣音台灣男聲，深夜陪伴哄睡 | 即將上架 |
+| 13 | **台味幹話哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#台味幹話` | `mlx-breeze` | 純正台灣男聲，開朗帶綜藝幹話吐槽感 | [▶ 試聽](https://youtube.com/shorts/VQKORNuT9Ng) |
+| 14 | **撒嬌甜心妹** | 台灣華語（聯發科 Breeze-TTS-2） | `#撒嬌甜妹` | `mlx-breeze` | 純正台灣甜美撒嬌女聲，輕快軟萌反差感 | [▶ 試聽](https://youtube.com/shorts/WG-z0hdco6I) |
+| 15 | **美鳳阿姨** | 台灣華語（聯發科 Breeze-TTS-2） | `#熱炒阿姨` | `mlx-breeze` | 52 歲台灣菜市場／熱炒店老闆娘，中氣十足帶笑聲 | [▶ 試聽](https://youtube.com/shorts/syJsp00z5NI) |
+| 16 | **加班阿宅** | 台灣華語（聯發科 Breeze-TTS-2） | `#厭世社畜` | `mlx-breeze` | 30 歲厭世台灣工程師，嘆氣與爆氣吐槽反差 | [▶ 試聽](https://youtube.com/shorts/eqhw56Ixp-U) |
+| 17 | **都市傳說哥** | 台灣華語（聯發科 Breeze-TTS-2） | `#懸疑怪談` | `mlx-breeze` | 35 歲神秘壓低氣音台灣說書男聲，懸疑張力強 | [▶ 試聽](https://youtube.com/shorts/NBS57DNyV5E) |
+| 18 | **深夜DJ** | 台灣華語（聯發科 Breeze-TTS-2） | `#深夜療癒` | `mlx-breeze` | 33 歲溫柔低沉氣音台灣男聲，深夜陪伴哄睡 | [▶ 試聽](https://youtube.com/shorts/mccpguH6azE) |
+
+### 🎬 多角色 AI 對戲小劇場精選（`dialogue.py` + `render_dialogue.py`）
+- **4 位台灣腔角色搶主角大亂鬥**：[▶ 觀看 Shorts](https://youtube.com/shorts/N8O3e09VwQI)（劇本：[`scripts/battle_11_14.txt`](scripts/battle_11_14.txt)）
+- **CD-Pro2 第二集：音響黑店（AI 致敬重配版）**：[▶ 觀看 Shorts](https://youtube.com/shorts/Qv2mYq2nodQ)（劇本：[`scripts/cdpro2_ep2.txt`](scripts/cdpro2_ep2.txt)）
 
 ---
 
