@@ -1,0 +1,21 @@
+{
+  "index": 18,
+  "character": "深夜DJ",
+  "video_path": "output/youtube/18_深夜DJ.mp4",
+  "duration_sec": 19.52,
+  "title": "【聲音黑膠館 #18】深夜DJ｜深夜療癒 AI配音試聽 #Shorts",
+  "description": "🎙️ 角色名稱：深夜DJ\n🏷️ 風格標籤：深夜療癒\n⚙️ 聲音引擎：聯發科開源 Breeze-TTS-2（本機 MLX 純正台灣腔）\n📝 角色特色：聯發科 Breeze-TTS-2 溫柔低沉氣音台灣男聲，舒緩鬆弛，適合深夜電台、書評與情感金句哄睡\n👤 角色作者：@voice-studio\n\n💬 試聽台詞：\n「嗨，深夜還沒睡的靈魂……今天又受委屈了嗎？沒關係，讓這段聲音陪你把燈關上。深呼吸，把那些不快樂都留在今晚吧……晚安。」\n\n---\n🎧 這個聲音完全免費開源！歡迎到 GitHub 下載使用，或發 PR 投稿你自己設計的角色聲線：\nhttps://github.com/chenhan20/voice-studio\n#Shorts #AI配音 #中文TTS #聲音黑膠館 #VoiceStudio #深夜療癒",
+  "tags": [
+    "Shorts",
+    "AI配音",
+    "中文TTS",
+    "短影音配音",
+    "免費配音",
+    "VoiceStudio",
+    "聲音黑膠館",
+    "深夜DJ",
+    "深夜療癒",
+    "BreezeTTS2"
+  ],
+  "category_id": "22"
+}

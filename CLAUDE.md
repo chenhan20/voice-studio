@@ -25,6 +25,10 @@ cd /Users/stevechuangmbp2024/Desktop/github/voice-studio
 - `自然小姐`：`mlx-breeze` (`Breeze-TTS-2`) — 聯發科開源溫柔知性台灣女聲，輸出 `.wav`
 - `台味幹話哥`：`mlx-breeze` (`Breeze-TTS-2`) — 聯發科開源純正台灣男聲、綜藝幹話吐槽感，輸出 `.wav`
 - `撒嬌甜心妹`：`mlx-breeze` (`Breeze-TTS-2`) — 聯發科開源純正台灣甜美撒嬌女聲，輸出 `.wav`
+- `美鳳阿姨`：`mlx-breeze` (`Breeze-TTS-2`) — 52 歲台灣熱炒店／菜市場老闆娘女聲，輸出 `.wav`
+- `加班阿宅`：`mlx-breeze` (`Breeze-TTS-2`) — 30 歲厭世台灣工程師男聲，輸出 `.wav`
+- `都市傳說哥`：`mlx-breeze` (`Breeze-TTS-2`) — 35 歲神秘懸疑台灣說書男聲，輸出 `.wav`
+- `深夜DJ`：`mlx-breeze` (`Breeze-TTS-2`) — 33 歲溫柔氣音台灣療癒男聲，輸出 `.wav`
 
 產出檔案預設存在 `/Users/stevechuangmbp2024/Desktop/github/voice-studio/output/`。
 
